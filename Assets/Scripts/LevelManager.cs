@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 // Runs one level: spawns asteroids and heretics (Practical 4), places the relic,
 // opens the warp once the relic is taken, triggers holy malfunctions and updates the HUD.
+// The player can bless the crew (E or right click) to end a malfunction early, but then
+// has to wait for the blessing to recharge, so it's a choice: use it now or save it.
 public class LevelManager : MonoBehaviour
 {
     public GameObject[] asteroidPrefabs;
@@ -16,6 +18,7 @@ public class LevelManager : MonoBehaviour
     public float malfunctionEvery = 15f;
     public float malfunctionLength = 5f;
     public string levelName = "System I";
+    public float blessCooldown = 20f;
 
     // HUD
     public Image[] faithIcons;
@@ -26,10 +29,13 @@ public class LevelManager : MonoBehaviour
     public Text alertText;
     public Image alertPortrait;
     public Sprite navigatorFace, gunnerFace, engineerFace;
+    public Text blessText;
 
     private MoveShip ship;
     private float nextMalfunction;
     private float alertEnds;
+    private float blessReadyAt;
+    private bool malfunctionOn;
 
     void Start()
     {
@@ -63,6 +69,7 @@ public class LevelManager : MonoBehaviour
         }
 
         nextMalfunction = Time.time + malfunctionEvery;
+        blessReadyAt = Time.time;
         ShowAlert(levelName + goal, 3f, null);
     }
 
@@ -75,6 +82,28 @@ public class LevelManager : MonoBehaviour
         if (Time.time > alertEnds && alertPanel.activeSelf)
         {
             EndMalfunction();
+        }
+
+        bool blessReady = Time.time >= blessReadyAt;
+        if (malfunctionOn && blessReady && !PauseMenu.paused && (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(1)))
+        {
+            EndMalfunction();
+            blessReadyAt = Time.time + blessCooldown;
+            blessReady = false;
+            GameState.instance.PlaySound(GameState.instance.pickupSound);
+            ShowAlert("Blessed! The crew gets back to work", 1.5f, null);
+        }
+        if (blessReady)
+        {
+            // blink while there is something to bless
+            bool blink = malfunctionOn && Mathf.FloorToInt(Time.time * 4) % 2 == 0;
+            blessText.text = "E / RIGHT CLICK   BLESS THE CREW";
+            blessText.color = blink ? Color.white : new Color(1f, 0.82f, 0.36f);
+        }
+        else
+        {
+            blessText.text = "BLESSING RECHARGES  " + Mathf.CeilToInt(blessReadyAt - Time.time);
+            blessText.color = new Color(1f, 1f, 1f, 0.4f);
         }
 
         GameState gs = GameState.instance;
@@ -108,6 +137,7 @@ public class LevelManager : MonoBehaviour
     private void StartMalfunction()
     {
         EndMalfunction();
+        malfunctionOn = true;
         int pick = Random.Range(0, 3);
         if (pick == 0)
         {
@@ -132,6 +162,7 @@ public class LevelManager : MonoBehaviour
         ship.controlsReversed = false;
         ship.cannonJammed = false;
         ship.enginePraying = false;
+        malfunctionOn = false;
         alertPanel.SetActive(false);
     }
 

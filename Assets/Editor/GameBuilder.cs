@@ -630,6 +630,10 @@ public static class GameBuilder
         // HUD: a bar along the top with faith crosses, relic chalices and the score
         Canvas canvas = MakeCanvas();
         Image bar = MakePanel(canvas.transform, "HUD Bar", new Vector2(0.5f, 1), new Vector2(0, 0), new Vector2(1940, 110));
+        // stretch the bar to the screen width so FAITH isn't cut off on 16:10 screens (the web build is 960x600)
+        bar.rectTransform.anchorMin = new Vector2(0, 1);
+        bar.rectTransform.anchorMax = new Vector2(1, 1);
+        bar.rectTransform.sizeDelta = new Vector2(20, 110);
         Transform b = bar.transform;
         MakeText(b, "Faith Label", "FAITH", 58, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(200, 90), Gold);
         Image[] faith = new Image[3];
@@ -646,6 +650,7 @@ public static class GameBuilder
         Text score = MakeText(b, "Score", "00000", 72, TextAnchor.MiddleRight, new Vector2(1, 0.5f), new Vector2(-40, 0), new Vector2(400, 90), Parchment);
         MakeText(b, "Score Label", "SCORE", 58, TextAnchor.MiddleRight, new Vector2(1, 0.5f), new Vector2(-250, 0), new Vector2(200, 90), Gold);
         MakeText(canvas.transform, "Pause Hint", "ESC / P  pause", 34, TextAnchor.LowerRight, new Vector2(1, 0), new Vector2(-24, 12), new Vector2(400, 50), new Color(1, 1, 1, 0.45f));
+        Text bless = MakeText(canvas.transform, "Bless Hint", "", 34, TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(24, 12), new Vector2(800, 50), Gold);
 
         // crew message box with a portrait of whoever caused the problem
         Image alertPanel = MakePanel(canvas.transform, "Alert", new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(1200, 170));
@@ -667,7 +672,7 @@ public static class GameBuilder
         MakeButton(pp, "RESUME", new Vector2(0, -20), pm.Resume);
         MakeButton(pp, "MAIN MENU", new Vector2(0, -120), pm.MainMenu);
         MakeButton(pp, "QUIT", new Vector2(0, -220), pm.Quit);
-        MakeText(pp, "Controls", "W thrust   A/D turn   SPACE or CLICK fire", 34, TextAnchor.LowerCenter, new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(720, 50), Parchment);
+        MakeText(pp, "Controls", "W thrust   A/D turn   SPACE fire   E bless", 34, TextAnchor.LowerCenter, new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(720, 50), Parchment);
         pm.panel = pauseRoot;
         pm.musicSlider = music;
         pm.sfxSlider = sfx;
@@ -696,6 +701,7 @@ public static class GameBuilder
         lm.navigatorFace = LoadSprite(UIArt + "CrewNavigator.png");
         lm.gunnerFace = LoadSprite(UIArt + "CrewGunner.png");
         lm.engineerFace = LoadSprite(UIArt + "CrewEngineer.png");
+        lm.blessText = bless;
 
         EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), Scenes + scene + ".unity");
     }
@@ -727,7 +733,7 @@ public static class GameBuilder
 
         Image panel = MakePanel(c, "Orders", new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(1160, 240));
         MakeText(panel.transform, "Orders Text",
-            "Recover three sacred relics and wake the Emperor\nW thrust   A/D turn   SPACE or CLICK fire   ESC pause",
+            "Recover three sacred relics and wake the Emperor\nW thrust  A/D turn  SPACE fire  E bless  ESC pause",
             44, TextAnchor.UpperCenter, new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(1100, 120), Parchment);
         Text start = MakeText(panel.transform, "Press Start", "PRESS SPACE TO LAUNCH", 64, TextAnchor.LowerCenter,
             new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(1040, 80), Gold);

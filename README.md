@@ -13,6 +13,7 @@ CM2119 Experimental Game Mechanics coursework. Made in Unity 6000.6.10f1 (module
 | W / Up | Thrust |
 | A / D, Left / Right | Turn |
 | Space or left click | Fire |
+| E or right click | Bless the crew (ends a malfunction, 20 s recharge) |
 | Esc or P | Pause (volume, resume, main menu, quit) |
 
 ## Features
@@ -22,6 +23,7 @@ CM2119 Experimental Game Mechanics coursework. Made in Unity 6000.6.10f1 (module
 - Big asteroids split into small ones
 - Heretic drones chase you and sometimes drop holy water (+1 faith)
 - Random crew malfunctions: reversed controls, jammed cannon, no thrust
+- Bless the crew to cancel a malfunction, then wait 20 s for it to recharge
 - Pause menu with music and sound sliders, saved high score
 - Pixel-art sprites, explosion animation, screen shake, scrolling stars
 
@@ -45,7 +47,7 @@ Menu → Level1 → Level2 → Level3 → Victory, or GameOver when faith runs o
 | `HereticShip` | Enemy drone that chases the player, health, drops |
 | `Relic`, `HolyWater` | Pickups |
 | `BlackHole` | Warp trigger that loads the next scene |
-| `LevelManager` | Spawns the level, runs malfunctions, updates the HUD |
+| `LevelManager` | Spawns the level, runs malfunctions and the blessing, updates the HUD |
 | `GameState` | Faith, score, relics, volume and high score kept between scenes |
 | `PauseMenu` | Pause, volume sliders, menu buttons |
 | `AstroAnimation` | Brother Astro's Idle/Run animation on the menu |
