@@ -57,4 +57,4 @@ Menu → Level1 → Level2 → Level3 → Victory, or GameOver when faith runs o
 
 ## Credits
 
-All sprites, UI art, sound effects and music were made for this project. Font: VT323 (Google Fonts, SIL Open Font License, see `Assets/Fonts`).
+All sprites and UI art were drawn in Aseprite for this project. Sound effects and music were also made for it. Font: VT323 (Google Fonts, SIL Open Font License, see `Assets/Fonts`).
